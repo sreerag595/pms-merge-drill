@@ -1,7 +1,11 @@
 export function quote(rules, nights) {
-  const subtotal = rules.basePriceCents * nights
-  const discount = Math.round((subtotal * rules.loyaltyDiscountPercent) / 100)
+  if (nights === 0) return 0
+
+  const subtotal = rules.baseRateCents * nights
+  const discountPercent = rules.loyaltyDiscountPercent ?? 0
+  const discount = Math.round((subtotal * discountPercent) / 100)
   const taxable = subtotal - discount
-  const tax = Math.round((taxable * rules.taxPercent) / 100)
-  return taxable + tax
+  const nightlyTax = Math.round(((taxable / nights) * rules.taxPercent) / 100)
+
+  return taxable + nightlyTax * nights
 }
